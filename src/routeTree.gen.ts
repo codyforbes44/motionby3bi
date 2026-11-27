@@ -10,33 +10,73 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as JointsRouteImport } from './routes/joints'
+import { Route as PartsRouteImport } from './routes/parts'
+import { Route as PlanRouteImport } from './routes/plan'
+import { Route as TorqueRouteImport } from './routes/torque'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JointsRoute = JointsRouteImport.update({
+  id: '/joints',
+  path: '/joints',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartsRoute = PartsRouteImport.update({
+  id: '/parts',
+  path: '/parts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanRoute = PlanRouteImport.update({
+  id: '/plan',
+  path: '/plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TorqueRoute = TorqueRouteImport.update({
+  id: '/torque',
+  path: '/torque',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/joints': typeof JointsRoute
+  '/parts': typeof PartsRoute
+  '/plan': typeof PlanRoute
+  '/torque': typeof TorqueRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/joints': typeof JointsRoute
+  '/parts': typeof PartsRoute
+  '/plan': typeof PlanRoute
+  '/torque': typeof TorqueRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/joints': typeof JointsRoute
+  '/parts': typeof PartsRoute
+  '/plan': typeof PlanRoute
+  '/torque': typeof TorqueRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/joints' | '/parts' | '/plan' | '/torque'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/joints' | '/parts' | '/plan' | '/torque'
+  id: '__root__' | '/' | '/joints' | '/parts' | '/plan' | '/torque'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  JointsRoute: typeof JointsRoute
+  PartsRoute: typeof PartsRoute
+  PlanRoute: typeof PlanRoute
+  TorqueRoute: typeof TorqueRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +88,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/joints': {
+      id: '/joints'
+      path: '/joints'
+      fullPath: '/joints'
+      preLoaderRoute: typeof JointsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parts': {
+      id: '/parts'
+      path: '/parts'
+      fullPath: '/parts'
+      preLoaderRoute: typeof PartsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plan': {
+      id: '/plan'
+      path: '/plan'
+      fullPath: '/plan'
+      preLoaderRoute: typeof PlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/torque': {
+      id: '/torque'
+      path: '/torque'
+      fullPath: '/torque'
+      preLoaderRoute: typeof TorqueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  JointsRoute: JointsRoute,
+  PartsRoute: PartsRoute,
+  PlanRoute: PlanRoute,
+  TorqueRoute: TorqueRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

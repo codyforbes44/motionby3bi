@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Humanoid tracker rules
+- Data lives in Lovable Cloud tables parts, plan_steps, joints, owner-only RLS; the browser client reads them directly (session is client-side), so no server functions are needed.
+- AuthGate in __root wraps every page and seeds a new account from src/lib/seed.ts; keep starting content there.
+- Torque and budget math stay pure in src/lib/calc.ts with tests in src/test/calc.test.ts.
+- PDF export uses jspdf loaded with a dynamic import in the browser only.
+- App is dark-only (html class "dark"); tokens in src/styles.css.
