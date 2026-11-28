@@ -1,5 +1,5 @@
 import type { jsPDF as JsPDF } from "jspdf";
-import { budget } from "./calc";
+import { budget, budgetByPhase, parseQty } from "./calc";
 import type { Joint, Part, Step } from "./data";
 import { PHASES } from "./seed";
 
@@ -28,6 +28,19 @@ export function buildPlanPdf(Ctor: typeof JsPDF, parts: Part[], steps: Step[], j
     }
     y += 2;
   });
+  line("Shopping list by phase", 14, true);
+  const byPhase = budgetByPhase(parts);
+  PHASES.forEach((name, i) => {
+    const rows = parts.filter((p) => p.phase === i + 1);
+    const t = byPhase[i] ?? { low: 0, high: 0, spent: 0 };
+    line(`Phase ${i + 1}: ${name} — $${t.low}–$${t.high}${t.spent ? `, spent $${t.spent}` : ""}`, 11, true);
+    if (!rows.length) line("Nothing to buy");
+    for (const p of rows) {
+      const [lo, hi] = parseQty(p.qty);
+      line(`  ${p.item} · qty ${p.qty} · $${p.est_low * lo}–$${p.est_high * hi}`);
+    }
+  });
+  y += 3;
   line("Parts", 14, true);
   for (const p of parts) {
     line(`${p.category} · ${p.item} · qty ${p.qty} · $${p.est_low}–${p.est_high} each · ${p.status}${p.actual != null ? ` · paid $${p.actual}` : ""}`);

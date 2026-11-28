@@ -66,6 +66,7 @@ export type Database = {
           id: string
           item: string
           notes: string
+          phase: number
           qty: string
           sort: number
           status: string
@@ -80,6 +81,7 @@ export type Database = {
           id?: string
           item: string
           notes?: string
+          phase?: number
           qty?: string
           sort?: number
           status?: string
@@ -94,6 +96,7 @@ export type Database = {
           id?: string
           item?: string
           notes?: string
+          phase?: number
           qty?: string
           sort?: number
           status?: string

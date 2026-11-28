@@ -6,6 +6,7 @@ import { PageTitle, Panel } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { budget } from "@/lib/calc";
+import { PHASES } from "@/lib/seed";
 import { partsQuery, useInsert, useRemove, useUpdate } from "@/lib/data";
 
 export const Route = createFileRoute("/parts")({
@@ -45,7 +46,7 @@ function Parts() {
               <div className="mb-3 flex justify-between"><h2 className="font-semibold">{c}</h2><span className="font-mono text-sm text-muted-foreground">${sub.low}–${sub.high}</span></div>
               <table className="w-full min-w-[720px] text-sm">
                 <thead className="text-left font-mono text-xs uppercase text-muted-foreground">
-                  <tr><th className="py-1">Item</th><th>Qty</th><th>Unit est.</th><th>Paid</th><th>Status</th><th /></tr>
+                  <tr><th className="py-1">Item</th><th>Qty</th><th>Unit est.</th><th>Paid</th><th>Phase</th><th>Status</th><th /></tr>
                 </thead>
                 <tbody>
                   {rows.map((p) => (
@@ -55,6 +56,11 @@ function Parts() {
                       <td className="py-2 pr-3 font-mono">${p.est_low}–{p.est_high}</td>
                       <td className="py-2 pr-3"><Input aria-label={`Paid for ${p.item}`} className="h-8 w-24" type="number" defaultValue={p.actual ?? ""} placeholder="$"
                         onBlur={(e) => update.mutate({ id: p.id, patch: { actual: e.target.value === "" ? null : Number(e.target.value) } })} /></td>
+                      <td className="py-2 pr-3">
+                        <select aria-label={`Phase of ${p.item}`} className="h-8 rounded-md border bg-input/30 px-2" value={p.phase} onChange={(e) => update.mutate({ id: p.id, patch: { phase: Number(e.target.value) } })}>
+                          {PHASES.map((n, i) => <option key={n} value={i + 1}>{i + 1}</option>)}
+                        </select>
+                      </td>
                       <td className="py-2 pr-3">
                         <select aria-label={`Status of ${p.item}`} className="h-8 rounded-md border bg-input/30 px-2" value={p.status} onChange={(e) => update.mutate({ id: p.id, patch: { status: e.target.value } })}>
                           {STATUSES.map((s) => <option key={s}>{s}</option>)}

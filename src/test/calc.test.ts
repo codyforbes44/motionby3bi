@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { budget, parseQty, requiredTorque, suggestServo } from "@/lib/calc";
+import { budget, budgetByPhase, parseQty, requiredTorque, suggestServo } from "@/lib/calc";
 
 describe("torque sizing", () => {
   it("multiplies mass, distance and margin", () => {
@@ -24,5 +24,19 @@ describe("budget", () => {
       { qty: "—", est_low: 20, est_high: 40, actual: null },
     ]);
     expect(b).toEqual({ low: 170, high: 348, spent: 200 });
+  });
+});
+
+describe("budgetByPhase", () => {
+  it("subtotals each phase and leaves empty phases at zero", () => {
+    const r = budgetByPhase([
+      { phase: 3, qty: "2", est_low: 10, est_high: 20, actual: 15 },
+      { phase: 3, qty: "1", est_low: 5, est_high: 5, actual: null },
+      { phase: 4, qty: "1", est_low: 40, est_high: 80, actual: null },
+    ]);
+    expect(r).toHaveLength(6);
+    expect(r[2]).toEqual({ low: 25, high: 45, spent: 15 });
+    expect(r[3]).toEqual({ low: 40, high: 80, spent: 0 });
+    expect(r[0]).toEqual({ low: 0, high: 0, spent: 0 });
   });
 });

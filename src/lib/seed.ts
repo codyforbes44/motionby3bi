@@ -1,17 +1,17 @@
 // Starting data from the uploaded parts lists and the approved build plan.
 export const SEED_PARTS = [
-  { category: "Actuators", item: "Feetech/Waveshare STS3215 12V serial bus servo (~30 kg·cm)", qty: "10–14", est_low: 15, est_high: 22, notes: "Arms, elbows, ankles, lighter joints. Feedback + daisy-chain." },
-  { category: "Actuators", item: "Higher-torque serial servo (STS3250 or equivalent ~50 kg·cm)", qty: "4–6", est_low: 40, est_high: 70, notes: "Hips & knees only." },
-  { category: "Electronics", item: "ESP32 (optional Pi later)", qty: "1–2", est_low: 8, est_high: 15, notes: "Real-time control." },
-  { category: "Electronics", item: "Serial bus servo driver/adapter (TTL)", qty: "1–2", est_low: 5, est_high: 15, notes: "For STS-style servos." },
-  { category: "Electronics", item: "IMU (BNO085 or MPU6050)", qty: "1", est_low: 10, est_high: 25, notes: "Balance sensing." },
-  { category: "Electronics", item: "Buck converters / power distribution", qty: "2–3", est_low: 5, est_high: 10, notes: "Stable 12V / 5V." },
-  { category: "Electronics", item: "Wiring, connectors, XT60, fuse", qty: "—", est_low: 20, est_high: 40, notes: "Heavy gauge for servos." },
-  { category: "Power", item: "3S–4S LiPo or Li-ion pack (5000–10000 mAh)", qty: "1", est_low: 40, est_high: 80, notes: "Match servo voltage; include BMS/protection." },
-  { category: "Power", item: "Balance charger", qty: "1", est_low: 20, est_high: 40, notes: "" },
-  { category: "Mechanical", item: "Custom brackets / horns / aluminum stock", qty: "—", est_low: 30, est_high: 80, notes: "Adapt servos to existing hinges (3D print or fab)." },
-  { category: "Mechanical", item: "Hardware (bolts, bearings, cable ties)", qty: "—", est_low: 20, est_high: 40, notes: "" },
-  { category: "Mechanical", item: "Optional: simple feet/shoes or end effectors", qty: "—", est_low: 10, est_high: 30, notes: "" },
+  { phase: 3, category: "Actuators", item: "Feetech/Waveshare STS3215 12V serial bus servo (~30 kg·cm)", qty: "10–14", est_low: 15, est_high: 22, notes: "Arms, elbows, ankles, lighter joints. Feedback + daisy-chain." },
+  { phase: 3, category: "Actuators", item: "Higher-torque serial servo (STS3250 or equivalent ~50 kg·cm)", qty: "4–6", est_low: 40, est_high: 70, notes: "Hips & knees only." },
+  { phase: 4, category: "Electronics", item: "ESP32 (optional Pi later)", qty: "1–2", est_low: 8, est_high: 15, notes: "Real-time control." },
+  { phase: 4, category: "Electronics", item: "Serial bus servo driver/adapter (TTL)", qty: "1–2", est_low: 5, est_high: 15, notes: "For STS-style servos." },
+  { phase: 5, category: "Electronics", item: "IMU (BNO085 or MPU6050)", qty: "1", est_low: 10, est_high: 25, notes: "Balance sensing." },
+  { phase: 4, category: "Electronics", item: "Buck converters / power distribution", qty: "2–3", est_low: 5, est_high: 10, notes: "Stable 12V / 5V." },
+  { phase: 4, category: "Electronics", item: "Wiring, connectors, XT60, fuse", qty: "—", est_low: 20, est_high: 40, notes: "Heavy gauge for servos." },
+  { phase: 4, category: "Power", item: "3S–4S LiPo or Li-ion pack (5000–10000 mAh)", qty: "1", est_low: 40, est_high: 80, notes: "Match servo voltage; include BMS/protection." },
+  { phase: 4, category: "Power", item: "Balance charger", qty: "1", est_low: 20, est_high: 40, notes: "" },
+  { phase: 3, category: "Mechanical", item: "Custom brackets / horns / aluminum stock", qty: "—", est_low: 30, est_high: 80, notes: "Adapt servos to existing hinges (3D print or fab)." },
+  { phase: 3, category: "Mechanical", item: "Hardware (bolts, bearings, cable ties)", qty: "—", est_low: 20, est_high: 40, notes: "" },
+  { phase: 3, category: "Mechanical", item: "Optional: simple feet/shoes or end effectors", qty: "—", est_low: 10, est_high: 30, notes: "" },
 ];
 
 export const PHASES = [

@@ -40,3 +40,8 @@ export function budget(parts: BudgetPart[]) {
   }
   return { low, high, spent };
 }
+
+/** Budget per build phase (1–6); phases with no parts return zeros. */
+export function budgetByPhase<P extends BudgetPart & { phase: number }>(parts: P[], phases = 6) {
+  return Array.from({ length: phases }, (_, i) => budget(parts.filter((p) => p.phase === i + 1)));
+}
