@@ -35,3 +35,7 @@ use the editor.
 - Torque and budget math stay pure in src/lib/calc.ts with tests in src/test/calc.test.ts.
 - PDF export uses jspdf loaded with a dynamic import in the browser only.
 - App is dark-only (html class "dark"); tokens in src/styles.css.
+- Mobile-first: phones get a bottom tab bar + "More" sheet and card layouts; tables appear from md up via CSS breakpoints only (no JS width checks, avoids hydration flicker).
+- Mutations in src/lib/data.ts are optimistic with rollback + toast; the header SaveStatus reads useIsMutating, so keep all writes going through those hooks.
+- Tap targets are 44px on phones (fieldCls/selectCls in AppShell); numeric inputs set inputMode.
+- Seeding is idempotent: unique keys (user_id+title/item/name) plus upsert ignoreDuplicates, because the auth effect can fire twice.

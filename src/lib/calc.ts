@@ -45,3 +45,8 @@ export function budget(parts: BudgetPart[]) {
 export function budgetByPhase<P extends BudgetPart & { phase: number }>(parts: P[], phases = 6) {
   return Array.from({ length: phases }, (_, i) => budget(parts.filter((p) => p.phase === i + 1)));
 }
+
+/** Whole-dollar price with thousands separators: 1153 → "$1,153". */
+export function usd(n: number): string {
+  return `$${Math.round(n).toLocaleString("en-US")}`;
+}

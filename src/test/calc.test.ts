@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { budget, budgetByPhase, parseQty, requiredTorque, suggestServo } from "@/lib/calc";
+import { budget, budgetByPhase, parseQty, requiredTorque, suggestServo, usd } from "@/lib/calc";
 
 describe("torque sizing", () => {
   it("multiplies mass, distance and margin", () => {
@@ -38,5 +38,12 @@ describe("budgetByPhase", () => {
     expect(r[2]).toEqual({ low: 25, high: 45, spent: 15 });
     expect(r[3]).toEqual({ low: 40, high: 80, spent: 0 });
     expect(r[0]).toEqual({ low: 0, high: 0, spent: 0 });
+  });
+});
+
+describe("usd", () => {
+  it("rounds to whole dollars with separators", () => {
+    expect(usd(1153)).toBe("$1,153");
+    expect(usd(482.6)).toBe("$483");
   });
 });
