@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useIsMutating } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Calculator, Download, LayoutDashboard, ListChecks, LogOut, Menu, Package, Cog, ShoppingCart, Check, Loader2, RotateCw } from "lucide-react";
+import { Calculator, Download, LayoutDashboard, ListChecks, LogOut, Menu, Package, Cog, ShoppingCart, Check, Loader2, RotateCw, BookOpen } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -16,6 +16,7 @@ const NAV = [
   { to: "/shopping", label: "Shopping", short: "Shop", icon: ShoppingCart, tab: true },
   { to: "/joints", label: "Joints", short: "Joints", icon: Cog, tab: false },
   { to: "/torque", label: "Torque calc", short: "Torque", icon: Calculator, tab: false },
+  { to: "/resources", label: "Resources", short: "Links", icon: BookOpen, tab: false },
 ] as const;
 
 function SaveStatus() {

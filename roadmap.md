@@ -1,0 +1,1 @@
+- [x] Verify recommended resource links on Resources page

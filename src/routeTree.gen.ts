@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as JointsRouteImport } from './routes/joints'
 import { Route as PartsRouteImport } from './routes/parts'
 import { Route as PlanRouteImport } from './routes/plan'
+import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ShoppingRouteImport } from './routes/shopping'
 import { Route as TorqueRouteImport } from './routes/torque'
 
@@ -36,6 +37,11 @@ const PlanRoute = PlanRouteImport.update({
   path: '/plan',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShoppingRoute = ShoppingRouteImport.update({
   id: '/shopping',
   path: '/shopping',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/joints': typeof JointsRoute
   '/parts': typeof PartsRoute
   '/plan': typeof PlanRoute
+  '/resources': typeof ResourcesRoute
   '/shopping': typeof ShoppingRoute
   '/torque': typeof TorqueRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/joints': typeof JointsRoute
   '/parts': typeof PartsRoute
   '/plan': typeof PlanRoute
+  '/resources': typeof ResourcesRoute
   '/shopping': typeof ShoppingRoute
   '/torque': typeof TorqueRoute
 }
@@ -69,16 +77,38 @@ export interface FileRoutesById {
   '/joints': typeof JointsRoute
   '/parts': typeof PartsRoute
   '/plan': typeof PlanRoute
+  '/resources': typeof ResourcesRoute
   '/shopping': typeof ShoppingRoute
   '/torque': typeof TorqueRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/joints' | '/parts' | '/plan' | '/shopping' | '/torque'
+  fullPaths:
+    | '/'
+    | '/joints'
+    | '/parts'
+    | '/plan'
+    | '/resources'
+    | '/shopping'
+    | '/torque'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/joints' | '/parts' | '/plan' | '/shopping' | '/torque'
+  to:
+    | '/'
+    | '/joints'
+    | '/parts'
+    | '/plan'
+    | '/resources'
+    | '/shopping'
+    | '/torque'
   id:
-    '__root__' | '/' | '/joints' | '/parts' | '/plan' | '/shopping' | '/torque'
+    | '__root__'
+    | '/'
+    | '/joints'
+    | '/parts'
+    | '/plan'
+    | '/resources'
+    | '/shopping'
+    | '/torque'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -86,6 +116,7 @@ export interface RootRouteChildren {
   JointsRoute: typeof JointsRoute
   PartsRoute: typeof PartsRoute
   PlanRoute: typeof PlanRoute
+  ResourcesRoute: typeof ResourcesRoute
   ShoppingRoute: typeof ShoppingRoute
   TorqueRoute: typeof TorqueRoute
 }
@@ -120,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlanRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shopping': {
       id: '/shopping'
       path: '/shopping'
@@ -142,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   JointsRoute: JointsRoute,
   PartsRoute: PartsRoute,
   PlanRoute: PlanRoute,
+  ResourcesRoute: ResourcesRoute,
   ShoppingRoute: ShoppingRoute,
   TorqueRoute: TorqueRoute,
 }
